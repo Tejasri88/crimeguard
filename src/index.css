@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 192 91% 52%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 250 70% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 30% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 6%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 192 91% 52%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(222 47% 11%), hsl(250 50% 15%));
+    --gradient-accent: linear-gradient(135deg, hsl(192 91% 52%), hsl(250 70% 60%));
+    --gradient-card: linear-gradient(135deg, hsl(222 47% 11% / 0.8), hsl(222 47% 9% / 0.6));
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 6%), hsl(250 50% 10%), hsl(222 47% 6%));
+    --gradient-danger: linear-gradient(135deg, hsl(0 72% 51%), hsl(350 80% 40%));
+    --gradient-success: linear-gradient(135deg, hsl(142 76% 36%), hsl(160 84% 39%));
+
+    --glass-bg: hsl(222 47% 11% / 0.6);
+    --glass-border: hsl(210 40% 96% / 0.08);
+    --glass-shadow: 0 8px 32px hsl(0 0% 0% / 0.3);
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 80%;
+    --sidebar-primary: 192 91% 52%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 30% 14%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 222 30% 15%;
+    --sidebar-ring: 192 91% 52%;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 192 91% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 250 60% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 6%;
+
+    --border: 220 13% 86%;
+    --input: 220 13% 86%;
+    --ring: 192 91% 42%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(220 14% 96%), hsl(250 30% 95%));
+    --gradient-accent: linear-gradient(135deg, hsl(192 91% 42%), hsl(250 60% 55%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100% / 0.9), hsl(220 14% 96% / 0.7));
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 98%), hsl(250 30% 96%), hsl(0 0% 98%));
+    --gradient-danger: linear-gradient(135deg, hsl(0 72% 51%), hsl(350 80% 40%));
+    --gradient-success: linear-gradient(135deg, hsl(142 76% 36%), hsl(160 84% 39%));
+
+    --glass-bg: hsl(0 0% 100% / 0.7);
+    --glass-border: hsl(222 47% 11% / 0.08);
+    --glass-shadow: 0 8px 32px hsl(0 0% 0% / 0.08);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 30% 30%;
+    --sidebar-primary: 192 91% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 94%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 220 13% 88%;
+    --sidebar-ring: 192 91% 42%;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  /* Font size classes */
+  .font-size-small {
+    font-size: 13px;
+  }
+  .font-size-medium {
+    font-size: 16px;
+  }
+  .font-size-large {
+    font-size: 18px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .gradient-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-border {
+    position: relative;
+    border: none;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-accent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(192 91% 52% / 0.3), 0 0 60px hsl(192 91% 52% / 0.1);
+  }
+
+  .glow-danger {
+    box-shadow: 0 0 20px hsl(0 72% 51% / 0.4), 0 0 60px hsl(0 72% 51% / 0.15);
+  }
+
+  .stat-card {
+    @apply glass-card rounded-xl p-5 transition-all duration-300;
+  }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glass-shadow), 0 0 30px hsl(192 91% 52% / 0.1);
+  }
+}
